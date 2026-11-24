@@ -3,6 +3,7 @@
 \ProvidesPackage{cvstyle}[2026/10/06 CV layout]
 
 \RequirePackage[left=0.75in,right=0.75in,top=54.2pt,bottom=54pt]{geometry}
+\RequirePackage{libertine}
 \RequirePackage{fontawesome5}
 \RequirePackage{xurl}
 \RequirePackage{hyperref}
@@ -17,15 +18,15 @@
 \setlength{\emergencystretch}{1em}
 
 % Type sizes and vertical rhythm.
-\newcommand{\cvbody}{\fontsize{9}{10.91}\selectfont}
+\newcommand{\cvbody}{\fontsize{11}{14}\selectfont}
 \AtBeginDocument{\cvbody}
-\newcommand{\cvsep}{\par\vspace{10.91pt}}
-\newcommand{\cvrolesep}{\vspace{3.9pt}}
-\newcommand{\cvhonorssep}{\vspace{10.91pt}}
+\newcommand{\cvsep}{\par\vspace{11pt}}
+\newcommand{\cvrolesep}{\vspace{4pt}}
+\newcommand{\cvhonorssep}{\vspace{11pt}}
 \newcommand{\cvsection}[1]{%
-  \cvsep
-  {\fontsize{10}{12}\selectfont\bfseries #1\par}%
-  \vspace{3pt}\hrule height 0.4pt\vspace{13.6pt}%
+  \cvsep\vspace{8pt}
+  {\fontsize{12}{14}\selectfont\bfseries #1\par}%
+  \vspace{3pt}\hrule height 0.5pt\vspace{11pt}%
 }
 
 % Arguments: name, email, website, GitHub, LinkedIn. Empty fields are omitted.
