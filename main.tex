@@ -18,7 +18,7 @@
 \end{titleblock}
 
 \begin{sectionblock}{RESEARCH INTERESTS}
-  My research interests lie at the intersection of networks, systems, and hardware. I focus on improving the efficiency and robustness of computing infrastructure through offloading and shared resource management.
+  I study how to design software around the capabilities and limits of network devices, including which operations to offload. My current focus is how different workloads can reliably share a SmartNIC.
 \end{sectionblock}
 
 \begin{sectionblock}{EDUCATION}
@@ -53,32 +53,32 @@
     \textbf{Undergraduate Research Intern}\hfill Jun. 2025 -- Present
     Advisor: \href{https://nxc.snu.ac.kr/people/kyunghanlee}{Prof. Kyunghan Lee}\hfill Seoul National University
     \begin{itemize-title}
-      \item \textbf{Guidelines for High-Throughput Packet Processing on On-path SmartNIC Processors}
+      \item \textbf{High-Throughput Packet Processing on on-path SmartNIC processors}\hfill \textit{Undergraduate thesis}
         \begin{itemize-content}
-          \item Studied how packet processing applications should be structured to achieve high throughput on on-path SmartNIC processors as my undergraduate thesis
-          \item Enabled completion queue entry compression and doorbell batching
-          \item Observed a 28.9\% performance improvement in a baseline application by applying the guidelines
+          \item Identified internal cache misses as a throughput bottleneck on on-path SmartNIC processors.
+          \item Added support for completion queue entry compression and doorbell batching to the on-path processor software stack.
+          \item Improved packet processing throughput by 28.9\% on NVIDIA's sample application.
         \end{itemize-content}
 
-      % \item \textbf{OmniWay: Accelerating Critical LLM Requests via In-Network KV Cache Replication}
-      \item \textbf{KV Cache Replication for Latency-Critical LLM Requests}
+      \item \textbf{OmniWay: KV Cache Replication for Latency-Critical LLM Requests}
         \begin{itemize-content}
-          \item Accelerated latency-critical LLM requests by replicating the KV cache within the GPU interconnect and cooperatively executing the requests across GPUs
-          \item Designed and implemented the solution, and defined the evaluation metrics and methodology; third author of the paper
-          \item Currently under review
+          \item Designed and implemented KV cache replication via NVLink switch multicast so the fastest available GPU worker can continue an urgent request.
+          \item Defined evaluation metrics and methodology.
+          \item Reduced mean end-to-end latency for high-priority requests by 32\% vs.\ vLLM.
+          \item Third author; paper under review.
         \end{itemize-content}
 
-      \item \textbf{Enabling Packet Processing Pipeline Sharing on SmartNICs}
+      \item \textbf{Sharing SmartNIC Packet Processing in AI-RAN}
         \begin{itemize-content}
-          \item Identified limitations of shared SmartNIC pipelines when tenants require different header parsing rules, such as for RAN-specific protocols
-          \item Currently exploring the use of general-purpose processors, such as datapath accelerators, to support flexible hardware header parsing rules
+          \item Built an AI-RAN testbed to study offload conflicts when a provider, a RAN tenant, and an AI tenant share one SmartNIC.
+          \item Found that a provider's parsing rules can block hardware steering for RAN traffic.
+          % \item Currently exploring header rewriting on SmartNIC Arm cores to steer traffic with shared parsing rules.
+          \item Currently exploring header rewriting to steer traffic with shared parsing rules.
         \end{itemize-content}
 
       \item \textbf{PRC: Process-centric Rate Control for Transient Stragglers in Hybrid-Parallel Training}
         \begin{itemize-content}
-          \item Mitigated transient stragglers in hybrid-parallel distributed training at the transport layer
-          \item Contributed to the rebuttal and revision process; acknowledged in the paper
-          \item Accepted at ACM CoNEXT 2026
+          \item Contributed to rebuttal and revision; acknowledged in the paper (accepted at ACM CoNEXT~2026).
         \end{itemize-content}
     \end{itemize-title}
 
@@ -113,13 +113,14 @@
   \end{entry}
 \end{sectionblock}
 
-\begin{sectionblock}{ENGINEERING EXPERIENCES}
+\begin{sectionblock}{ENGINEERING EXPERIENCE}
   \begin{entry}
-    \textbf{FPGA-based CNN Accelerator}\hfill Jan. 2025 -- May. 2025
-    During Deep Learning Hardware Design Contest
+    \textbf{FPGA-based YOLO Inference Accelerator}\hfill Jan. 2025 -- May 2025
+    Deep Learning Hardware Design Contest
     \begin{itemize-content}
-      \item Designed an FPGA-based CNN accelerator for the Deep Learning Hardware Design Contest
-      \item Designed an FPGA-based CNN accelerator for the Deep Learning Hardware Design Contest
+      \item Built an YOLOv3 accelerator: per-layer quantization, RTL, simulation, and synthesis.
+      \item Designed a direct convolution engine for the model's $3\times3$ filters and $2\times2$ pooling.
+      \item Kept intermediate activations in BRAM, and tuned the access pattern to avoid bandwidth stalls.
     \end{itemize-content}
   \end{entry}
 
@@ -132,12 +133,14 @@
   %   \end{itemize-content}
   % \end{entry}
 
+  \newpage
+
   \begin{entry}
-    \textbf{Edge TPU-based Portable Text Reader}\hfill Jan.2022 -- Feb. 2022
-    During POLARIS LOC Winter Internship
+    \textbf{Edge TPU-based Portable Text Reader}\hfill Jan. 2022 -- Feb. 2022
+    POLARIS LOC Winter Internship
     \begin{itemize-content}
-      \item Built a portable text reader for blind people with a Google Edge TPU board
-      \item Offloaded CNN inference to the Edge TPU to accelerate on-device processing
+      \item Built a portable text reader for people with visual impairments.
+      \item Offloaded the OCR model's CNN to a Google Edge TPU for real-time text recognition.
     \end{itemize-content}
   \end{entry}
 \end{sectionblock}
