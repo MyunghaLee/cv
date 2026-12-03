@@ -23,13 +23,13 @@
 
 
 % text setting
-\setmainfont[
-  % Explicit bold faces avoid font matching selecting Semibold.
-  BoldFont=LinLibertine_RB.otf,
-  BoldItalicFont=LinLibertine_RBI.otf,
-  % Ligatures=TeX,
-  % Numbers={Monospaced,Lining}
-]{Linux Libertine O}
+% Use TeX Live's OTFs: the TTFs in ~/.local/share/fonts ship without the smcp
+% feature, so \textsc silently fell back to normal capitals.
+\setmainfont{LibertinusSerif-Regular.otf}[
+  BoldFont=LibertinusSerif-Bold.otf,
+  ItalicFont=LibertinusSerif-Italic.otf,
+  BoldItalicFont=LibertinusSerif-BoldItalic.otf,
+]
 % \setmainfont{Linux Libertine O}
 % \setmainfont{Linux Biolinum O}
 % \setmainfont{Nimbus Sans}
@@ -40,10 +40,15 @@
 \AtBeginDocument{\fontsize{11}{13.2}\selectfont\obeylines}
 % \AtBeginDocument{\fontsize{10}{12}\selectfont\obeylines}
 
-% Relative dimensions preserve the original 11pt body-font proportions.
-\setlist[itemize]{partopsep=0pt,parsep=0pt}
-\setlist[itemize,1]{topsep=0.7273em,itemsep=0.5455em}
-\setlist[itemize,2]{topsep=0.3636em,itemsep=0.1818em}
+% Title/content spacing is fixed per list, independent of nesting depth.
+\newenvironment{itemize-title}{%
+  \setlist[itemize]{partopsep=0pt,parsep=0pt,label=\textbullet,topsep=0.7273em,itemsep=0.5455em}%
+  \begin{itemize}%
+}{\end{itemize}}
+\newenvironment{itemize-content}{%
+  \setlist[itemize]{partopsep=0pt,parsep=0pt,label=--,topsep=0.3636em,itemsep=0.1818em}%
+  \begin{itemize}%
+}{\end{itemize}}
 
 % Header blocks treat source newlines as spaces, unlike body entries.
 \newenvironment{titleblock}[1]{%
