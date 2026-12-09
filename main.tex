@@ -63,15 +63,14 @@
       \item \textbf{OmniWay: KV Cache Replication for Latency-Critical LLM Requests}
         \begin{itemize-content}
           \item Designed and implemented KV cache replication via NVLink switch multicast so the fastest available GPU worker can continue an urgent request.
-          \item Defined evaluation metrics and methodology.
           \item Reduced mean end-to-end latency for high-priority requests by 32\% vs.\ vLLM.
-          \item Third author; paper under review.
+          \item Third author; currently being revised for resubmision.
         \end{itemize-content}
 
-      \item \textbf{Sharing SmartNIC Packet Processing in AI-RAN}
+      \item \textbf{Sharing SmartNIC Packet Processing}
         \begin{itemize-content}
-          \item Built an AI-RAN testbed to study offload conflicts when a provider, a RAN tenant, and an AI tenant share one SmartNIC.
-          \item Found that a provider's parsing rules can block hardware steering for RAN traffic.
+          % \item Built an AI-RAN testbed to study offload conflicts when a provider, a RAN tenant, and an AI tenant share one SmartNIC.
+          \item Found that a provider's parsing rules can block hardware steering for tenant traffic in a multi-tenant environment.
           % \item Currently exploring header rewriting on SmartNIC Arm cores to steer traffic with shared parsing rules.
           \item Currently exploring header rewriting to steer traffic with shared parsing rules.
         \end{itemize-content}
@@ -133,7 +132,7 @@
   %   \end{itemize-content}
   % \end{entry}
 
-  \newpage
+  % \newpage
 
   \begin{entry}
     \textbf{Edge TPU-based Portable Text Reader}\hfill Jan. 2022 -- Feb. 2022
